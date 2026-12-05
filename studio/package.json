@@ -1,0 +1,35 @@
+{
+  "name": "vertex-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "start": "sanity start",
+    "deploy": "sanity deploy --schema-required",
+    "typegen": "sanity schemas extract && sanity typegen generate",
+    "seed:videos": "node scripts/seed/resolve-videos.mjs",
+    "seed:build": "node scripts/seed/build-ndjson.mjs",
+    "seed:import": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/import-dataset.mjs seed",
+    "context:import": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/import-dataset.mjs context --replace",
+    "ingest:videos": "node scripts/ingest/ingest-videos.mjs",
+    "ingest:build": "node scripts/ingest/build-ndjson.mjs",
+    "ingest:import": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/import-dataset.mjs ingest --replace"
+  },
+  "dependencies": {
+    "@sanity/icons": "^5.2.1",
+    "@sanity/vision": "^5.31.1",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "sanity": "^5.31.1",
+    "styled-components": "^6.5.2"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=22.22.0"
+  }
+}
